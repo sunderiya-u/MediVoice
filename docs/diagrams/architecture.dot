@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.28", ranksep="0.45", fontname="DejaVu Sans", splines=polyline];
+node [fontname="DejaVu Sans", fontsize=13, style="filled", fillcolor="#E9F5F2", color="#176C63", fontcolor="#173B3B", margin="0.14,0.09"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#51676B", fontcolor="#31464C"];
+user [label="Patient / clinician / caregiver", shape=box];
+host [label="GitHub Pages\nStatic asset host (HTTPS)", shape=box];
+ui [label="Presentation\nHTML · CSS · accessible controls", shape=box];
+logic [label="Application logic\nJavaScript · temporary message state", shape=box];
+json [label="JSON\nMN / EN content", shape=box];
+prefs [label="LocalStorage\nPreferences only", shape=box];
+tts [label="Web Speech API\nLocal voices only", shape=box];
+sw [label="Service Worker + Cache\nStatic files only", shape=box];
+user -> ui [label="interact"];
+host -> sw [label="static assets"];
+sw -> ui [label="cached files"];
+ui -> logic [label="events / render", dir=both];
+logic -> json [label="read"];
+logic -> prefs [label="settings"];
+logic -> tts [label="optional speech"];
+}

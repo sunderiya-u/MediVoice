@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.28", ranksep="0.45", fontname="DejaVu Sans", splines=polyline];
+node [fontname="DejaVu Sans", fontsize=13, style="filled", fillcolor="#E9F5F2", color="#176C63", fontcolor="#173B3B", margin="0.14,0.09"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#51676B", fontcolor="#31464C"];
+subgraph cluster_system {label="MediVoice"; color="#829C9D"; style="rounded"; fontname="DejaVu Sans";
+needs [label="Select pictograms / phrases\nFR-01, FR-02", shape=ellipse];
+pain [label="Choose pain location / intensity\nFR-03, FR-04", shape=ellipse];
+message [label="Show / edit / clear message\nFR-09", shape=ellipse];
+speech [label="Speak / stop message\nFR-05", shape=ellipse];
+settings [label="Change language / accessibility\nFR-06–08, FR-11", shape=ellipse];
+offline [label="Use cached application\nFR-10", shape=ellipse];
+}
+patient [label="Patient",shape=plaintext,style="",fontcolor="#173B3B"];
+caregiver [label="Caregiver",shape=plaintext,style="",fontcolor="#173B3B"];
+clinician [label="Clinician",shape=plaintext,style="",fontcolor="#173B3B"];
+patient -> needs [label="", dir=none];
+patient -> pain [label="", dir=none];
+patient -> message [label="", dir=none];
+patient -> speech [label="", dir=none];
+patient -> settings [label="", dir=none];
+patient -> offline [label="", dir=none];
+caregiver -> settings [label="", dir=none];
+caregiver -> needs [label="", dir=none];
+clinician -> message [label="", dir=none];
+clinician -> speech [label="", dir=none];
+}

@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.28", ranksep="0.45", fontname="DejaVu Sans", splines=polyline];
+node [fontname="DejaVu Sans", fontsize=13, style="filled", fillcolor="#E9F5F2", color="#176C63", fontcolor="#173B3B", margin="0.14,0.09"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#51676B", fontcolor="#31464C"];
+start [label="Start", shape=circle];
+open [label="Open MediVoice", shape=box];
+select [label="Select need, phrase, or pain", shape=box];
+msg [label="Display selected message", shape=box];
+want [label="Speak?", shape=diamond];
+voice [label="Local voice available?", shape=diamond];
+speak [label="Read message aloud", shape=box];
+fallback [label="Show text-only notice", shape=box];
+confirm [label="Clinician confirms message", shape=box];
+again [label="Change selection?", shape=diamond];
+clear [label="Clear temporary message", shape=box];
+end [label="End", shape=doublecircle];
+start -> open [label=""];
+open -> select [label=""];
+select -> msg [label=""];
+msg -> want [label=""];
+want -> voice [label="Yes"];
+want -> confirm [label="No"];
+voice -> speak [label="Yes"];
+voice -> fallback [label="No"];
+speak -> confirm [label=""];
+fallback -> confirm [label=""];
+confirm -> again [label=""];
+again -> select [label="Yes"];
+again -> clear [label="No"];
+clear -> end [label=""];
+}
