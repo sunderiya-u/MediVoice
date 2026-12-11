@@ -1,0 +1,107 @@
+{
+  "language": "mn",
+  "categories": [
+    {
+      "id": "needs",
+      "label": "Хэрэгцээ",
+      "items": [
+        {
+          "id": "water",
+          "icon": "water.svg",
+          "label": "Ус",
+          "message": "Надад ус хэрэгтэй."
+        },
+        {
+          "id": "food",
+          "icon": "food.svg",
+          "label": "Хоол",
+          "message": "Надад хоол хэрэгтэй."
+        },
+        {
+          "id": "rest",
+          "icon": "rest.svg",
+          "label": "Амрах",
+          "message": "Би амармаар байна."
+        },
+        {
+          "id": "bathroom",
+          "icon": "bathroom.svg",
+          "label": "Бие засах",
+          "message": "Бие засах хэрэгтэй байна."
+        },
+        {
+          "id": "help",
+          "icon": "help.svg",
+          "label": "Тусламж",
+          "message": "Надад туслаач."
+        },
+        {
+          "id": "nurse",
+          "icon": "nurse.svg",
+          "label": "Сувилагч",
+          "message": "Сувилагч дуудаж өгнө үү."
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "label": "Шинж тэмдэг",
+      "items": [
+        {
+          "id": "nausea",
+          "icon": "nausea.svg",
+          "label": "Дотор муухайрах",
+          "message": "Миний дотор муухайрч байна."
+        },
+        {
+          "id": "dizzy",
+          "icon": "dizzy.svg",
+          "label": "Толгой эргэх",
+          "message": "Миний толгой эргэж байна."
+        },
+        {
+          "id": "fever",
+          "icon": "fever.svg",
+          "label": "Халуурах",
+          "message": "Би халуурч байгаа мэт санагдаж байна."
+        },
+        {
+          "id": "breathing",
+          "icon": "breathing.svg",
+          "label": "Амьсгалахад хэцүү",
+          "message": "Амьсгалахад хэцүү байна."
+        }
+      ]
+    },
+    {
+      "id": "phrases",
+      "label": "Өгүүлбэр",
+      "items": [
+        {
+          "id": "yes",
+          "icon": "yes.svg",
+          "label": "Тийм",
+          "message": "Тийм."
+        },
+        {
+          "id": "no",
+          "icon": "no.svg",
+          "label": "Үгүй",
+          "message": "Үгүй."
+        },
+        {
+          "id": "explain",
+          "icon": "explain.svg",
+          "label": "Тайлбарлах",
+          "message": "Тайлбарлаж өгнө үү."
+        },
+        {
+          "id": "repeat",
+          "icon": "repeat.svg",
+          "label": "Давтах",
+          "message": "Дахин хэлнэ үү."
+        }
+      ]
+    }
+  ]
+}

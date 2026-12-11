@@ -1,0 +1,107 @@
+{
+  "language": "en",
+  "categories": [
+    {
+      "id": "needs",
+      "label": "Needs",
+      "items": [
+        {
+          "id": "water",
+          "icon": "water.svg",
+          "label": "Water",
+          "message": "I need water."
+        },
+        {
+          "id": "food",
+          "icon": "food.svg",
+          "label": "Food",
+          "message": "I need food."
+        },
+        {
+          "id": "rest",
+          "icon": "rest.svg",
+          "label": "Rest",
+          "message": "I need to rest."
+        },
+        {
+          "id": "bathroom",
+          "icon": "bathroom.svg",
+          "label": "Bathroom",
+          "message": "I need the bathroom."
+        },
+        {
+          "id": "help",
+          "icon": "help.svg",
+          "label": "Help",
+          "message": "I need help."
+        },
+        {
+          "id": "nurse",
+          "icon": "nurse.svg",
+          "label": "Nurse",
+          "message": "Please call a nurse."
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "label": "Symptoms",
+      "items": [
+        {
+          "id": "nausea",
+          "icon": "nausea.svg",
+          "label": "Nausea",
+          "message": "I feel nauseous."
+        },
+        {
+          "id": "dizzy",
+          "icon": "dizzy.svg",
+          "label": "Dizziness",
+          "message": "I feel dizzy."
+        },
+        {
+          "id": "fever",
+          "icon": "fever.svg",
+          "label": "Fever",
+          "message": "I feel feverish."
+        },
+        {
+          "id": "breathing",
+          "icon": "breathing.svg",
+          "label": "Breathing difficulty",
+          "message": "I have trouble breathing."
+        }
+      ]
+    },
+    {
+      "id": "phrases",
+      "label": "Phrases",
+      "items": [
+        {
+          "id": "yes",
+          "icon": "yes.svg",
+          "label": "Yes",
+          "message": "Yes."
+        },
+        {
+          "id": "no",
+          "icon": "no.svg",
+          "label": "No",
+          "message": "No."
+        },
+        {
+          "id": "explain",
+          "icon": "explain.svg",
+          "label": "Explain",
+          "message": "Please explain."
+        },
+        {
+          "id": "repeat",
+          "icon": "repeat.svg",
+          "label": "Repeat",
+          "message": "Please repeat that."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediVoice — эрүүл мэндийн үйлчилгээний үеийн харилцааг дэмжих хэрэгсэл">
+  <title>MediVoice</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Үндсэн хэсэгт очих</a>
+  <main id="main" class="shell">
+    <header class="top">
+      <div class="brand"><span aria-hidden="true" class="brand-mark">+</span> MediVoice</div>
+      <p class="stage">IV үе шат · Үндсэн хувилбар</p>
+    </header>
+    <h1>Танд юу хэрэгтэй вэ?</h1>
+    <p class="intro">Зураг эсвэл өгүүлбэрийг сонгож, эмнэлгийн ажилтанд харуулна уу.</p>
+    <nav id="categories" class="categories" aria-label="Харилцааны ангилал"></nav>
+    <section aria-labelledby="category-title" class="communication">
+      <h2 id="category-title">Хэрэгцээ</h2>
+      <p id="loading" role="status">Агуулга ачаалж байна…</p>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <section class="message-panel" aria-labelledby="message-title">
+      <h2 id="message-title">Өвчтөний мэдээлэл</h2>
+      <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true">Мэдээлэл сонгоно уу.</p>
+      <button id="clear" class="clear" type="button" disabled>Мэдээлэл цэвэрлэх</button>
+    </section>
+    <footer>
+      <p>Зөвхөн харилцааг дэмжих хэрэгсэл. Оношлох, эмчлэх болон яаралтай тусламж дуудах зориулалтгүй.</p>
+      <p>Өвчтөний сонгосон мэдээллийг хадгалахгүй, серверт илгээхгүй.</p>
+    </footer>
+  </main>
+</body>
+</html>
