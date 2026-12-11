@@ -103,5 +103,78 @@
         }
       ]
     }
-  ]
+  ],
+  "ui": {
+    "skip": "Skip to main content",
+    "language": "Language",
+    "font": "Text size",
+    "contrast": "High contrast",
+    "heading": "How can we help?",
+    "intro": "Select a picture or phrase and show it to a healthcare professional.",
+    "categories": "Communication categories",
+    "pain": "Pain",
+    "where": "Where does it hurt?",
+    "front": "Front",
+    "backView": "Back",
+    "intensity": "Pain intensity (0–10)",
+    "scaleHint": "0 = no pain; 10 = worst pain.",
+    "patientMessage": "Patient message",
+    "empty": "Select a message to begin.",
+    "speak": "Speak",
+    "stop": "Stop",
+    "clear": "Clear message",
+    "localUnavailable": "No local voice is available for this language. Please use the displayed text.",
+    "speaking": "Speaking…",
+    "speechError": "Speech is unavailable. Please use the displayed text.",
+    "offlinePending": "Preparing offline mode…",
+    "offlineReady": "Ready for offline use",
+    "offlineActive": "Offline mode",
+    "offlineUnavailable": "Offline mode is not ready.",
+    "loadingError": "Could not load content. Check your connection and reload.",
+    "disclaimer": "Communication aid only. Does not diagnose, treat, or call emergency services.",
+    "privacy": "Patient messages are not saved or transmitted to a server."
+  },
+  "bodyParts": [
+    {
+      "id": "head",
+      "label": "Head",
+      "message": "I have pain in my head."
+    },
+    {
+      "id": "neck",
+      "label": "Neck",
+      "message": "I have pain in my neck."
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "message": "I have chest pain."
+    },
+    {
+      "id": "abdomen",
+      "label": "Abdomen",
+      "message": "I have abdominal pain."
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "message": "I have back pain."
+    },
+    {
+      "id": "arm",
+      "label": "Arm",
+      "message": "I have arm pain."
+    },
+    {
+      "id": "pelvis",
+      "label": "Pelvis",
+      "message": "I have pelvic pain."
+    },
+    {
+      "id": "leg",
+      "label": "Leg",
+      "message": "I have leg pain."
+    }
+  ],
+  "painLevel": "My pain level is {level}/10."
 }

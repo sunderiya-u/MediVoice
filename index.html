@@ -3,34 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MediVoice — эрүүл мэндийн үйлчилгээний үеийн харилцааг дэмжих хэрэгсэл">
+  <meta name="description" content="MediVoice — accessible healthcare communication">
+  <meta name="theme-color" content="#176c63">
   <title>MediVoice</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/medivoice.svg">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Үндсэн хэсэгт очих</a>
-  <main id="main" class="shell">
+  <a class="skip-link" href="#main" data-i18n="skip">Үндсэн хэсэгт очих</a>
+  <main id="main" class="shell" tabindex="-1">
     <header class="top">
-      <div class="brand"><span aria-hidden="true" class="brand-mark">+</span> MediVoice</div>
-      <p class="stage">IV үе шат · Үндсэн хувилбар</p>
+      <div class="brand"><img class="brand-logo" src="assets/icons/medivoice.svg" alt="" width="48" height="48"> MediVoice</div>
+      <div class="settings">
+        <div class="setting"><label for="language" data-i18n="language">Хэл</label><select id="language"><option value="mn" lang="mn">Монгол</option><option value="en" lang="en">English</option></select></div>
+        <div class="setting"><label for="font" data-i18n="font">Үсгийн хэмжээ</label><select id="font"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></div>
+        <button id="contrast" type="button" aria-pressed="false" data-i18n="contrast">Өндөр ялгарал</button>
+      </div>
     </header>
-    <h1>Танд юу хэрэгтэй вэ?</h1>
-    <p class="intro">Зураг эсвэл өгүүлбэрийг сонгож, эмнэлгийн ажилтанд харуулна уу.</p>
+    <p id="offline" class="offline" role="status">Офлайн бэлтгэж байна…</p>
+    <h1 data-i18n="heading">Танд юу хэрэгтэй вэ?</h1>
+    <p class="intro" data-i18n="intro">Зураг эсвэл өгүүлбэр сонгож, эмнэлгийн ажилтанд харуулна уу.</p>
     <nav id="categories" class="categories" aria-label="Харилцааны ангилал"></nav>
     <section aria-labelledby="category-title" class="communication">
       <h2 id="category-title">Хэрэгцээ</h2>
       <p id="loading" role="status">Агуулга ачаалж байна…</p>
       <div class="tiles" id="tiles"></div>
+      <div id="pain-panel" hidden>
+        <h3 data-i18n="where">Хаана өвдөж байна вэ?</h3>
+        <div class="map-layout">
+          <div class="map-views" aria-hidden="true">
+            <div class="map-view"><span data-i18n="front">Урд</span>
+              <svg class="body-map" viewBox="0 0 130 245">
+                <circle data-part="head" class="region" cx="65" cy="22" r="18"/>
+                <path data-part="neck" class="region" d="M56 40h18v13H56z"/>
+                <path data-part="chest" class="region" d="M45 54Q65 47 85 54L89 94H41z"/>
+                <path data-part="abdomen" class="region" d="M41 96H89L84 136H46z"/>
+                <path data-part="arm" class="region" d="M43 55L29 57 10 125 26 131 44 83z M87 55l14 2 19 68-16 6-18-48z"/>
+                <path data-part="pelvis" class="region" d="M46 138H84L86 153H44z"/>
+                <path data-part="leg" class="region" d="M44 155H63L60 229H36z M67 155H86L94 229H70z"/>
+              </svg>
+            </div>
+            <div class="map-view"><span data-i18n="backView">Ар</span>
+              <svg class="body-map" viewBox="0 0 130 245">
+                <circle data-part="head" class="region" cx="65" cy="22" r="18"/>
+                <path data-part="neck" class="region" d="M56 40h18v13H56z"/>
+                <path data-part="back" class="region" d="M45 54Q65 47 85 54L89 136H41z"/>
+                <path d="M65 58v74" class="spine"/>
+                <path data-part="arm" class="region" d="M43 55L29 57 10 125 26 131 44 83z M87 55l14 2 19 68-16 6-18-48z"/>
+                <path data-part="pelvis" class="region" d="M46 138H84L86 153H44z"/>
+                <path data-part="leg" class="region" d="M44 155H63L60 229H36z M67 155H86L94 229H70z"/>
+              </svg>
+            </div>
+          </div>
+          <div id="parts" class="parts" role="group" aria-label="Өвдөлтийн байршил"></div>
+        </div>
+        <h3 data-i18n="intensity">Өвдөлтийн түвшин (0–10)</h3>
+        <p class="scale-hint" data-i18n="scaleHint">0 = өвдөлтгүй; 10 = хамгийн хүчтэй өвдөлт.</p>
+        <div id="pain-scale" class="pain-scale" role="group" aria-label="Өвдөлтийн түвшин"></div>
+      </div>
     </section>
     <section class="message-panel" aria-labelledby="message-title">
-      <h2 id="message-title">Өвчтөний мэдээлэл</h2>
+      <h2 id="message-title" data-i18n="patientMessage">Өвчтөний мэдээлэл</h2>
       <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true">Мэдээлэл сонгоно уу.</p>
-      <button id="clear" class="clear" type="button" disabled>Мэдээлэл цэвэрлэх</button>
+      <div class="actions">
+        <button id="speak" class="primary" type="button" disabled data-i18n="speak">Уншуулах</button>
+        <button id="stop" type="button" disabled data-i18n="stop">Зогсоох</button>
+        <button id="clear" type="button" disabled data-i18n="clear">Мэдээлэл цэвэрлэх</button>
+      </div>
+      <p id="speech-status" class="speech-status" role="status"></p>
     </section>
     <footer>
-      <p>Зөвхөн харилцааг дэмжих хэрэгсэл. Оношлох, эмчлэх болон яаралтай тусламж дуудах зориулалтгүй.</p>
-      <p>Өвчтөний сонгосон мэдээллийг хадгалахгүй, серверт илгээхгүй.</p>
+      <p data-i18n="disclaimer">Зөвхөн харилцааг дэмжих хэрэгсэл. Оношлох, эмчлэх болон яаралтай тусламж дуудах зориулалтгүй.</p>
+      <p data-i18n="privacy">Өвчтөний мэдээллийг хадгалахгүй, серверт илгээхгүй.</p>
     </footer>
   </main>
 </body>
