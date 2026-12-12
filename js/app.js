@@ -19,6 +19,14 @@ const $ = id => document.getElementById(id);
 const synthesis = window.speechSynthesis;
 $("language").disabled = true;
 let speechGeneration = 0;
+let activeAudio = null;
+const mnAudio = globalThis.MEDIVOICE_MN_AUDIO || {};
+function recordedAudio() {
+  if (preferences.lang !== "mn") return null;
+  const key = state.categoryId !== "pain" ? (state.selectedId ? "card-" + state.selectedId : null) :
+    [state.bodyPart ? "part-" + state.bodyPart : "", state.painLevel !== null ? "level-" + state.painLevel : ""].filter(Boolean).join("-");
+  return key && Object.hasOwn(mnAudio, key) ? mnAudio[key] : null;
+}
 
 function savePreferences() {
   try { localStorage.setItem(PREF_KEY, JSON.stringify(preferences)); }
@@ -49,18 +57,39 @@ function localVoice() {
 function updateSpeechControls() {
   if (!content()) return;
   const voice = localVoice();
-  $("speak").disabled = !messageText() || !voice || state.speaking;
+  const available = Boolean(recordedAudio() || voice);
+  $("speak").disabled = !messageText() || !available || state.speaking;
   $("stop").disabled = !state.speaking;
   $("speech-status").textContent = state.speechError ? t("speechError") :
-      state.speaking ? t("speaking") : !voice ? t("localUnavailable") : "";
+      state.speaking ? t("speaking") : !available && !(preferences.lang === "mn" && !messageText() && Object.keys(mnAudio).length) ? t("localUnavailable") : "";
 }
 function stopSpeech() {
   speechGeneration++;
+  if (activeAudio) { activeAudio.pause(); activeAudio = null; }
   if (state.speaking) { try { synthesis?.cancel(); } catch {} }
   state.speaking = false;
   state.speechError = false;
 }
 function speakMessage() {
+  const path = recordedAudio();
+  if (path) {
+    stopSpeech();
+    const generation = speechGeneration;
+    const finish = (error=false) => {
+      if (generation !== speechGeneration) return;
+      activeAudio = null; state.speaking = false; state.speechError = error;
+      updateSpeechControls();
+    };
+    try {
+      const player = new Audio(path);
+      activeAudio = player;
+      player.onended = () => finish();
+      player.onerror = () => finish(true);
+      state.speaking = true; updateSpeechControls();
+      Promise.resolve(player.play()).catch(() => finish(true));
+    } catch { finish(true); }
+    return;
+  }
   const voice = localVoice();
   const message = messageText();
   if (!voice || !message || !synthesis || typeof SpeechSynthesisUtterance !== "function") {
@@ -199,9 +228,18 @@ window.addEventListener("pagehide",stopSpeech);
 async function enableOffline() {
   if (!("serviceWorker" in navigator)) { state.offline="offlineUnavailable";renderOffline();return; }
   try {
-    await navigator.serviceWorker.register("./sw.js");
-    // ready resolves only after installation has cached every listed asset.
-    await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error("Offline setup timed out")), 15000))]);
+    const registration = await navigator.serviceWorker.register("./sw.js");
+    const cacheName = "medivoice-static-" + registration.scope + "-" + (globalThis.MEDIVOICE_CACHE_VERSION || "v1.1-dev");
+    const deadline = Date.now() + 60000;
+    while (true) {
+      if (await caches.has(cacheName)) {
+        const cache = await caches.open(cacheName);
+        const checks = await Promise.all(["./index.html", "./js/mn-audio.js", ...Object.values(mnAudio)].map(path => cache.match(new URL(path, registration.scope).href)));
+        if (checks.every(Boolean) && registration.active?.state === "activated" && !registration.installing && !registration.waiting) break;
+      }
+      if (Date.now() > deadline) throw new Error("Offline setup timed out");
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }
     state.offline="offlineReady";
   } catch { state.offline="offlineUnavailable"; }
   renderOffline();

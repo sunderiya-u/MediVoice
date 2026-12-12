@@ -1,11 +1,13 @@
 "use strict";
 const PREFIX = "medivoice-static-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v1";
+importScripts("./js/mn-audio.js");
+const CACHE = PREFIX + (globalThis.MEDIVOICE_CACHE_VERSION || "v1.1-dev");
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/mn-audio.js",
   "./data/mn.json",
   "./data/en.json",
   "./manifest.json",
@@ -25,7 +27,8 @@ const ASSETS = [
   "./assets/icons/repeat.svg",
   "./assets/icons/rest.svg",
   "./assets/icons/water.svg",
-  "./assets/icons/yes.svg"
+  "./assets/icons/yes.svg",
+  ...Object.values(globalThis.MEDIVOICE_MN_AUDIO || {}).map(path => "./" + path)
 ];
 const scope = self.registration.scope;
 const allowed = new Set(ASSETS.map(path => new URL(path,scope).href));
@@ -40,7 +43,19 @@ self.addEventListener("fetch", event => {
   if(req.method!=="GET" || !allowed.has(req.url)) return;
   event.respondWith(caches.open(CACHE).then(async cache => {
     const cached=await cache.match(req);
-    if(cached) return cached;
+    if(cached) {
+      const range = req.headers.get("range");
+      if (!range || !req.url.endsWith(".wav")) return cached;
+      const bytes = await cached.arrayBuffer();
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (!match || (!match[1] && !match[2])) return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+bytes.byteLength}});
+      const start = match[1] ? Number(match[1]) : Math.max(0,bytes.byteLength-Number(match[2]));
+      const end = match[1] && match[2] ? Math.min(Number(match[2]),bytes.byteLength-1) : bytes.byteLength-1;
+      if (start >= bytes.byteLength || end < start) return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+bytes.byteLength}});
+      return new Response(bytes.slice(start,end+1),{status:206,headers:{
+        "Content-Type":"audio/wav","Accept-Ranges":"bytes","Content-Length":String(end-start+1),"Content-Range":`bytes ${start}-${end}/${bytes.byteLength}`
+      }});
+    }
     return fetch(req); // No arbitrary or sensitive data is added to the cache.
   }));
 });

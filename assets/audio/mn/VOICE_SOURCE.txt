@@ -1,0 +1,4 @@
+Mongolian AI audio generated locally with Meta MMS (facebook/mms-tts-mon).
+Model: https://huggingface.co/facebook/mms-tts-mon
+Model license: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).
+Use only for allowed non-commercial purposes. Review pronunciation before use.
